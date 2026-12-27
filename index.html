@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMIT TOOLS - by @its_varma_307</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;min-height:100vh;overflow-x:hidden}
+#fireCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+header,.hero,.grid,h2,footer{position:relative;z-index:2}
+header{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;background:rgba(20,0,0,.9);border-bottom:2px solid #ff1e1e;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900}.logo span{color:#ff2a2a}
+.insta-top{background:linear-gradient(90deg,#ff2a2a,#ff7a00);padding:6px 14px;border-radius:20px;font-weight:900;font-size:14px;color:#fff;text-decoration:none}
+.insta-top:hover{transform:scale(1.05)}
+header a{color:#ccc;text-decoration:none;font-size:13px;margin-left:12px}
+.hero{text-align:center;padding:40px 20px 20px;background:radial-gradient(circle at 50% 0%,#ff1e1e33,transparent 70%)}
+.hero .owner{font-size:16px;color:#ff6a00;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.hero .owner a{color:#fff;text-decoration:none;background:#ff1e1e;padding:4px 12px;border-radius:20px;font-size:14px}
+.hero h1{font-size:44px;font-weight:900;line-height:1.1}.hero h1 span{background:linear-gradient(90deg,#ff2a2a,#ff7a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;margin:15px 0 20px}
+.search{max-width:500px;margin:0 auto;display:flex;background:#1a1a1a;border:1px solid #333;border-radius:50px;padding:5px 5px 5px 20px}
+.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:16px}
+.search button{background:linear-gradient(90deg,#ff2a2a,#ff7a00);border:none;color:#fff;padding:10px 22px;border-radius:50px;font-weight:800;cursor:pointer}
+.stats{display:flex;justify-content:center;gap:25px;margin:25px 0;color:#888;font-size:13px}.stats b{color:#fff;font-size:18px;display:block;text-align:center}
+.grid{max-width:1100px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer}
+.card:hover{transform:translateY(-5px);border-color:#ff2a2a;box-shadow:0 10px 30px #ff1e1e33}
+.card .ic{font-size:32px;margin-bottom:10px}.card b{font-size:14px;display:block}.card small{color:#888;font-size:11px}
+h2{max-width:1100px;margin:20px auto 0;padding:0 20px;font-size:20px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:15px}
+.box{background:#161616;border:1px solid #ff2a2a;border-radius:18px;width:100%;max-width:480px;padding:22px;max-height:90vh;overflow:auto}
+.box h3{font-size:22px;margin-bottom:12px}.box input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0f0f0f;color:#fff;margin:6px 0;outline:none}
+.btn{width:100%;padding:13px;background:linear-gradient(90deg,#ff2a2a,#ff7a00);border:none;color:#fff;border-radius:10px;font-weight:900;cursor:pointer;margin-top:10px;font-size:16px}
+.btn2{width:100%;padding:10px;background:#222;border:1px solid #444;color:#fff;border-radius:10px;cursor:pointer;margin-top:8px}
+.close{float:right;cursor:pointer;font-size:22px}.res{margin-top:14px;background:#0f0f0f;padding:14px;border-radius:10px;text-align:center;font-size:18px;font-weight:800;min-height:50px;word-break:break-all}
+footer{text-align:center;color:#666;padding:30px;font-size:13px}
+footer b{color:#ff2a2a;cursor:pointer}
+footer a{color:#ff6a00;text-decoration:none;font-weight:800}
+.dash-card{background:#0f0f0f;border:1px solid #333;border-radius:12px;padding:14px;margin:8px 0;display:flex;justify-content:space-between}
+.dash-card b{font-size:20px;color:#ff6a00}
+</style>
+</head>
+<body>
+<canvas id="fireCanvas"></canvas>
+
+<header><div class="logo">AMIT <span>TOOLS</span></div><a class="insta-top" href="https://instagram.com/its_varma_307" target="_blank">📸 @its_varma_307</a></header>
+
+<div class="hero">
+<div class="owner">👑 BY <a href="https://instagram.com/its_varma_307" target="_blank">@its_varma_307</a></div>
+<h1>ALL TOOLS.<br><span>ONE POWERFUL PLATFORM.</span></h1>
+<p>12+ Free Tools, No Sign-up. Instant Results. 100% Free Forever.<br>Follow on Instagram - <b style="color:#ff6a00">@its_varma_307</b></p>
+<div class="search"><input id="search" placeholder="Search for a tool..." oninput="filter()"><button onclick="filter()">Search</button></div>
+<div class="stats"><div><b id="totalTools">12</b>Tools</div><div><b id="visitors">1</b>Visitors</div><div><b>100%</b>Free</div><div><b>4.9★</b>Rating</div></div>
+</div>
+
+<h2>🔥 Popular Tools</h2>
+<div class="grid" id="grid">
+<div class="card" onclick="openTool('age')"><div class="ic">🎂</div><b>Age Calculator</b><small>Exact age</small></div>
+<div class="card" onclick="openTool('pass')"><div class="ic">🔐</div><b>Password Generator</b><small>Strong password</small></div>
+<div class="card" onclick="openTool('word')"><div class="ic">📝</div><b>Word Counter</b><small>Words & Chars</small></div>
+<div class="card" onclick="openTool('bmi')"><div class="ic">⚖️</div><b>BMI Calculator</b><small>Check BMI</small></div>
+<div class="card" onclick="openTool('qr')"><div class="ic">📷</div><b>QR Generator</b><small>Text to QR</small></div>
+<div class="card" onclick="openTool('bg')"><div class="ic">🖼️</div><b>BG Remover</b><small>Photo background</small></div>
+<div class="card" onclick="openTool('pdf')"><div class="ic">📄</div><b>PDF Tools</b><small>JPG to PDF</small></div>
+<div class="card" onclick="openTool('compress')"><div class="ic">🗜️</div><b>Photo Compressor</b><small>Photo chhota karo</small></div>
+<div class="card" onclick="openTool('resize')"><div class="ic">📐</div><b>Image Resizer</b><small>Passport size banao</small></div>
+<div class="card" onclick="openTool('mp3')"><div class="ic">🎵</div><b>Video to MP3</b><small>Gaana nikalo</small></div>
+<div class="card" onclick="openTool('thumb')"><div class="ic">🖼️</div><b>YT Thumbnail</b><small>Thumbnail download</small></div>
+<div class="card" onclick="openTool('scan')"><div class="ic">📷</div><b>QR Scanner</b><small>QR scan karo</small></div>
+</div>
+
+<footer>Made with ❤️ by <a href="https://instagram.com/its_varma_307" target="_blank">@its_varma_307</a> | AMIT TOOLS © 2026<br><br>Follow Me - <a href="https://instagram.com/its_varma_307" target="_blank">instagram.com/its_varma_307</a><br><br><b onclick="openAdminLogin()">🔒 Admin Login</b></footer>
+
+<div class="modal" id="modal"><div class="box"><span class="close" onclick="closeM()">×</span><h3 id="mtitle">Tool</h3><div id="mbody"></div><div class="res" id="mres">Result yahan aayega...</div></div></div>
+<div class="modal" id="adminLogin"><div class="box"><span class="close" onclick="document.getElementById('adminLogin').style.display='none'">×</span><h3>🔒 Admin Login</h3><input type="password" id="adminPass" placeholder="Admin Password daalo"><button class="btn" onclick="checkAdmin()">Login</button><p id="loginMsg" style="color:#ff2a2a;margin-top:10px;text-align:center"></p></div></div>
+<div class="modal" id="adminDash"><div class="box"><span class="close" onclick="document.getElementById('adminDash').style.display='none'">×</span><h3>👑 AMIT - Admin Dashboard</h3>
+<div class="dash-card"><span>Total Visitors</span><b id="dVisit">0</b></div>
+<div class="dash-card"><span>Total Tools</span><b id="dTools">0</b></div>
+<div class="dash-card"><span>Most Used Tool</span><b id="dTop">Age</b></div>
+<div class="dash-card"><span>Website Status</span><b style="color:#00ff88">● LIVE</b></div>
+<h3 style="font-size:18px;margin-top:15px">➕ Naya Tool Add Karo</h3>
+<input id="newEmoji" placeholder="Emoji - jaise 🎲">
+<input id="newName" placeholder="Tool ka Naam">
+<input id="newDesc" placeholder="Chhota Description">
+<button class="btn" onclick="addTool()">Tool Add Karo</button>
+<button class="btn2" onclick="resetStats()">Stats Reset Karo</button>
+<button class="btn2" onclick="location.reload()">Dashboard Band Karo</button>
+</div></div>
+
+<script>
+let v = parseInt(localStorage.getItem('amit_visits')||'0')+1;
+localStorage.setItem('amit_visits',v);
+document.getElementById('visitors').innerText=v;
+let usage = JSON.parse(localStorage.getItem('amit_usage')||'{}');
+function filter(){let val=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(val)?'block':'none'})}
+function closeM(){document.getElementById('modal').style.display='none'}
+function openTool(t){
+usage[t]=(usage[t]||0)+1;localStorage.setItem('amit_usage',JSON.stringify(usage));
+document.getElementById('modal').style.display='flex';
+let b=document.getElementById('mbody'),r=document.getElementById('mres'),title=document.getElementById('mtitle');
+r.innerText='Result yahan aayega...';
+if(t=='age'){title.innerText='🎂 Age Calculator';b.innerHTML='<input type="date" id="dob"><button class="btn" onclick="calcAge()">Calculate Age</button>'}
+if(t=='pass'){title.innerText='🔐 Password Generator';b.innerHTML='<input id="plen" type="number" value="12"><button class="btn" onclick="genPass()">Generate Password</button>'}
+if(t=='word'){title.innerText='📝 Word Counter';b.innerHTML='<input id="txt" placeholder="Yahan likho..."><button class="btn" onclick="countWord()">Count Karo</button>'}
+if(t=='bmi'){title.innerText='⚖️ BMI Calculator';b.innerHTML='<input id="h" type="number" placeholder="Height cm"><input id="w" type="number" placeholder="Weight kg"><button class="btn" onclick="calcBMI()">Calculate BMI</button>'}
+if(t=='qr'){title.innerText='📷 QR Generator';b.innerHTML='<input id="qrtext" placeholder="Text ya Link"><button class="btn" onclick="genQR()">Generate QR</button><div id="qrimg" style="text-align:center;margin-top:10px"></div>'}
+if(t=='bg'){title.innerText='🖼️ BG Remover';b.innerHTML='<p style="color:#aaa;font-size:14px">Free BG Remover khulega.</p><button class="btn" onclick="window.open(\'https://www.remove.bg/upload\',\'_blank\')">Open BG Remover</button>'}
+if(t=='pdf'){title.innerText='📄 PDF Tools';b.innerHTML='<p style="color:#aaa;font-size:14px">Free PDF Tools khulega.</p><button class="btn" onclick="window.open(\'https://www.ilovepdf.com\',\'_blank\')">Open PDF Tools</button>'}
+if(t=='compress'){title.innerText='🗜️ Photo Compressor';b.innerHTML='<input type="file" id="cfile" accept="image/*"><p style="color:#aaa;font-size:13px">Photo chuno, khud hi chhota ho jayega</p><button class="btn" onclick="compressImg()">Compress Karo</button><div id="cprev" style="text-align:center;margin-top:10px"></div>'}
+if(t=='resize'){title.innerText='📐 Image Resizer';b.innerHTML='<input type="file" id="rfile" accept="image/*"><input id="rw" type="number" placeholder="Width - jaise 300"><input id="rh" type="number" placeholder="Height - jaise 400"><button class="btn" onclick="resizeImg()">Resize Karo</button><div id="rprev" style="text-align:center;margin-top:10px"></div>'}
+if(t=='mp3'){title.innerText='🎵 Video to MP3';b.innerHTML='<input id="ytlink" placeholder="YouTube Link paste karo"><button class="btn" onclick="window.open(\'https://ytmp3.nu/\',\'_blank\')">Convert to MP3</button>'}
+if(t=='thumb'){title.innerText='🖼️ YT Thumbnail Downloader';b.innerHTML='<input id="ytid" placeholder="YouTube Link paste karo"><button class="btn" onclick="getThumb()">Thumbnail Dikhao</button><div id="tprev" style="text-align:center;margin-top:10px"></div>'}
+if(t=='scan'){title.innerText='📷 QR Scanner';b.innerHTML='<p style="color:#aaa;font-size:14px">Camera se QR scan karo</p><button class="btn" onclick="window.open(\'https://webqr.com\',\'_blank\')">Open QR Scanner</button>'}
+if(t=='custom'){title.innerText='✨ New Tool';b.innerHTML='<p style="color:#aaa">Ye naya tool Admin ne add kiya hai. Jaldi hi live hoga!</p><button class="btn" onclick="alert(\'Jaldi hi live hoga!\')">Coming Soon</button>'}
+}
+function calcAge(){let d=new Date(document.getElementById('dob').value);if(!d.getTime())return document.getElementById('mres').innerText='Date chuno!';let now=new Date();let age=now.getFullYear()-d.getFullYear();document.getElementById('mres').innerText='Tumhari Age: '+age+' Saal 🎂'}
+function genPass(){let len=parseInt(document.getElementById('plen').value)||12;let ch='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!';let p='';for(let i=0;i<len;i++)p+=ch[Math.floor(Math.random()*ch.length)];document.getElementById('mres').innerText=p}
+function countWord(){let t=document.getElementById('txt').value;let w=t.trim()?t.trim().split(/\s+/).length:0;document.getElementById('mres').innerText=w+' Words, '+t.length+' Characters'}
+function calcBMI(){let h=parseFloat(document.getElementById('h').value)/100,w=parseFloat(document.getElementById('w').value);let bmi=(w/(h*h)).toFixed(1);document.getElementById('mres').innerText='Tumhara BMI: '+bmi}
+function genQR(){let t=document.getElementById('qrtext').value;if(!t)return document.getElementById('mres').innerText='Kuch likho!';document.getElementById('qrimg').innerHTML='<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(t)+'">';document.getElementById('mres').innerText='QR Ban Gaya! ✅'}
+function compressImg(){let f=document.getElementById('cfile').files[0];if(!f)return alert('Photo chuno!');let img=new Image();img.onload=()=>{let c=document.createElement('canvas');let w=img.width*0.5,h=img.height*0.5;c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let url=c.toDataURL('image/jpeg',0.6);document.getElementById('cprev').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:10px"><br><a href="'+url+'" download="compressed.jpg" style="color:#ff6a00">Download Karo ✅</a>';document.getElementById('mres').innerText='Ho Gaya! Photo chhota ho gaya ✅'};img.src=URL.createObjectURL(f)}
+function resizeImg(){let f=document.getElementById('rfile').files[0];let w=parseInt(document.getElementById('rw').value)||300;let h=parseInt(document.getElementById('rh').value)||400;if(!f)return alert('Photo chuno!');let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);let url=c.toDataURL('image/jpeg',0.9);document.getElementById('rprev').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:10px"><br><a href="'+url+'" download="resized.jpg" style="color:#ff6a00">Download Karo ✅</a>';document.getElementById('mres').innerText=w+'x'+h+' me Resize Ho Gaya ✅'};img.src=URL.createObjectURL(f)}
+function getThumb(){let link=document.getElementById('ytid').value;let id='';if(link.includes('v='))id=link.split('v=')[1].split('&')[0];else if(link.includes('youtu.be/'))id=link.split('youtu.be/')[1].split('?')[0];else id=link;if(!id)return alert('Link daalo!');let url='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';document.getElementById('tprev').innerHTML='<img src="'+url+'" style="max-width:100%;border-radius:10px"><br><a href="'+url+'" target="_blank" style="color:#ff6a00">Download Thumbnail ✅</a>';document.getElementById('mres').innerText='Thumbnail Mil Gaya ✅'}
+function openAdminLogin(){document.getElementById('adminLogin').style.display='flex'}
+function checkAdmin(){let p=document.getElementById('adminPass').value;if(p==='@Amit12'){document.getElementById('adminLogin').style.display='none';document.getElementById('adminDash').style.display='flex';updateDash()}else{document.getElementById('loginMsg').innerText='❌ Galat Password!'}}
+function updateDash(){document.getElementById('dVisit').innerText=localStorage.getItem('amit_visits')||'0';document.getElementById('dTools').innerText=document.querySelectorAll('.card').length;document.getElementById('totalTools').innerText=document.querySelectorAll('.card').length;let u=JSON.parse(localStorage.getItem('amit_usage')||'{}');let top='Age';let max=0;for(let k in u){if(u[k]>max){max=u[k];top=k}}document.getElementById('dTop').innerText=top+' ('+max+')';}
+function addTool(){let e=document.getElementById('newEmoji').value||'✨';let n=document.getElementById('newName').value;let d=document.getElementById('newDesc').value||'New Tool';if(!n)return alert('Naam likho!');let div=document.createElement('div');div.className='card';div.onclick=()=>openTool('custom');div.innerHTML='<div class="ic">'+e+'</div><b>'+n+'</b><small>'+d+'</small>';document.getElementById('grid').appendChild(div);updateDash();alert('Tool Add Ho Gaya! ✅')}
+function resetStats(){localStorage.removeItem('amit_visits');localStorage.removeItem('amit_usage');alert('Stats Reset Ho Gaye!');location.reload()}
+
+// 🔥 AAG GIRNE WALA EFFECT
+let canvas = document.getElementById('fireCanvas');
+let ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let fires = [];
+for(let i=0;i<70;i++){
+  fires.push({x: Math.random()*canvas.width,y: Math.random()*canvas.height,s: Math.random()*4+1,speed: Math.random()*3+1.5,o: Math.random()*0.8+0.2,c: ['#ff2a2a','#ff7a00','#ffcc00','#ff5500'][Math.floor(Math.random()*4)]});
+}
+function drawFire(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  fires.forEach(f=>{
+    ctx.beginPath();ctx.fillStyle=f.c;ctx.globalAlpha=f.o;ctx.arc(f.x,f.y,f.s,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.fillStyle='#ff7a00';ctx.globalAlpha=f.o*0.5;ctx.arc(f.x,f.y-8,f.s*0.6,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=1;
+    f.y+=f.speed;f.x+=Math.sin(f.y/20)*0.8;
+    if(f.y>canvas.height){f.y=-10;f.x=Math.random()*canvas.width;}
+  });
+  requestAnimationFrame(drawFire);
+}
+drawFire();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+</script>
+</body>
+</html>
